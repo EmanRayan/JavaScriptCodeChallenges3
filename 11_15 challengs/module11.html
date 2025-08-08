@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Module 11 - Simple Add</title>
+</head>
+<body>
+  <h1>Module 11 - Simple Add</h1>
+  <p id="result"></p>
+
+  <script type="module">
+    import { add } from './math.js';
+    document.getElementById("result").innerText = `5 + 3 = ${add(5, 3)}`;
+  </script>
+</body>
+</html>

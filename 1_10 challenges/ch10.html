@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Closure 10 - Button Click Tracker</title>
+</head>
+<body>
+  <h1>Button Click Tracker</h1>
+  <button id="btn">Click Me</button>
+  <p id="clicks"></p>
+
+  <script>
+    function buttonClickHandler() {
+      let clicks = 0;
+      return function() {
+        clicks++;
+        document.getElementById("clicks").innerText = `Clicked ${clicks} times`;
+      };
+    }
+    const trackClicks = buttonClickHandler();
+
+    document.getElementById("btn").addEventListener("click", trackClicks);
+  </script>
+</body>
+</html>

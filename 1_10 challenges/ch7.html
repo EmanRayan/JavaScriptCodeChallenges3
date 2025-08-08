@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Closure 7 - Authentication</title>
+</head>
+<body>
+  <h1>User Authentication</h1>
+  <button onclick="checkPass(prompt('Enter password:'))">Check Password</button>
+  <p id="status"></p>
+
+  <script>
+    function authenticate(pwd) {
+      return function(input) {
+        return input === pwd;
+      };
+    }
+    const check = authenticate("1234");
+
+    function checkPass(input) {
+      document.getElementById("status").innerText = check(input) ? "Access Granted" : "Access Denied";
+    }
+  </script>
+</body>
+</html>

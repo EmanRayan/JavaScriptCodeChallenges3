@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Closure 2 - Private Variable</title>
+</head>
+<body>
+  <h1>Private Variable</h1>
+  <button onclick="setName(prompt('Enter name:'))">Set Name</button>
+  <button onclick="showName()">Show Name</button>
+  <p id="output"></p>
+
+  <script>
+    function createUser() {
+      let name = "";
+      return {
+        setName: function(newName) { name = newName; },
+        getName: function() { return name; }
+      };
+    }
+    const user = createUser();
+
+    function setName(n) { user.setName(n); }
+    function showName() {
+      document.getElementById("output").innerText = "Name: " + user.getName();
+    }
+  </script>
+</body>
+</html>

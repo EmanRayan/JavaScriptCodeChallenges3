@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Closure 5 - Store Values</title>
+</head>
+<body>
+  <h1>Store Values in Closure</h1>
+  <input type="text" id="valInput" placeholder="Enter value">
+  <button onclick="addValue()">Add Value</button>
+  <p id="list"></p>
+
+  <script>
+    function valueStorage() {
+      let values = [];
+      return function(val) {
+        if (val) values.push(val);
+        return values;
+      };
+    }
+    const store = valueStorage();
+
+    function addValue() {
+      const val = document.getElementById("valInput").value;
+      document.getElementById("list").innerText = store(val).join(", ");
+    }
+  </script>
+</body>
+</html>

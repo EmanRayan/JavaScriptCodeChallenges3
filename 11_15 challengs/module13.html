@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Module 13 - Default Export</title>
+</head>
+<body>
+  <h1>Module 13 - Default Export</h1>
+  <p id="msg"></p>
+
+  <script type="module">
+    import greet from './greet.js';
+    document.getElementById("msg").innerText = greet("Eman");
+  </script>
+</body>
+</html>

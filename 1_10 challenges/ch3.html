@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Closure 3 - Adder</title>
+</head>
+<body>
+  <h1>Closure Adder</h1>
+  <button onclick="add5()">Add 5</button>
+  <p id="result"></p>
+
+  <script>
+    function createAdder(x) {
+      return function(y) {
+        return x + y;
+      };
+    }
+    const addFive = createAdder(5);
+
+    function add5() {
+      document.getElementById("result").innerText = addFive(10);
+    }
+  </script>
+</body>
+</html>

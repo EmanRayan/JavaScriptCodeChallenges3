@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Closure 6 - Fibonacci</title>
+</head>
+<body>
+  <h1>Fibonacci with Memoization</h1>
+  <button onclick="showFib(10)">Fib(10)</button>
+  <p id="result"></p>
+
+  <script>
+    function fibonacci() {
+      let memo = {};
+      function f(n) {
+        if (n < 2) return n;
+        if (memo[n]) return memo[n];
+        memo[n] = f(n - 1) + f(n - 2);
+        return memo[n];
+      }
+      return f;
+    }
+    const fib = fibonacci();
+
+    function showFib(n) {
+      document.getElementById("result").innerText = fib(n);
+    }
+  </script>
+</body>
+</html>

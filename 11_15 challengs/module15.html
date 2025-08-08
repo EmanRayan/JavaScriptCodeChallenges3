@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Module 15 - Constant PI</title>
+</head>
+<body>
+  <h1>Module 15 - Constant PI</h1>
+  <p id="circle"></p>
+
+  <script type="module">
+    import { PI } from './constants.js';
+    const radius = 5;
+    const circumference = 2 * PI * radius;
+    document.getElementById("circle").innerText = 
+      `Circumference with radius ${radius} = ${circumference}`;
+  </script>
+</body>
+</html>

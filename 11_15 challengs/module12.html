@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Module 12 - Multiple Functions</title>
+</head>
+<body>
+  <h1>Module 12 - Multiple Functions</h1>
+  <p id="output"></p>
+
+  <script type="module">
+    import { sum, multiply, divide } from './utils.js';
+
+    const text = `
+      Sum: ${sum(4, 2)}<br>
+      Multiply: ${multiply(4, 2)}<br>
+      Divide: ${divide(4, 2)}
+    `;
+    document.getElementById("output").innerHTML = text;
+  </script>
+</body>
+</html>

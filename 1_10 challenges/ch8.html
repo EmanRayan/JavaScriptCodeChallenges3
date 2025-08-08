@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Closure 8 - Person Properties</title>
+</head>
+<body>
+  <h1>Person Info</h1>
+  <button onclick="setName(prompt('Enter name:'))">Set Name</button>
+  <button onclick="setAge(prompt('Enter age:'))">Set Age</button>
+  <button onclick="showInfo()">Show Info</button>
+  <p id="info"></p>
+
+  <script>
+    function createPerson(name, age) {
+      return {
+        getName: () => name,
+        setName: (n) => { name = n; },
+        getAge: () => age,
+        setAge: (a) => { age = a; }
+      };
+    }
+    const person = createPerson("Unknown", 0);
+
+    function setName(n) { person.setName(n); }
+    function setAge(a) { person.setAge(a); }
+    function showInfo() {
+      document.getElementById("info").innerText = `Name: ${person.getName()}, Age: ${person.getAge()}`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Closure 4 - Delayed Greeting</title>
+</head>
+<body>
+  <h1>Delayed Greeting</h1>
+  <button onclick="delayedGreeting('Hello after 2s', 2000)">Greet</button>
+  <p id="msg"></p>
+
+  <script>
+    function delayedGreeting(message, delay) {
+      setTimeout(function() {
+        document.getElementById("msg").innerText = message;
+      }, delay);
+    }
+  </script>
+</body>
+</html>

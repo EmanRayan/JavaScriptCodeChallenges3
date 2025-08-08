@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Closure 9 - Call Counter</title>
+</head>
+<body>
+  <h1>Function Call Counter</h1>
+  <button onclick="countCalls()">Call Function</button>
+  <p id="count"></p>
+
+  <script>
+    function callCounter() {
+      let count = 0;
+      return function() {
+        count++;
+        return count;
+      };
+    }
+    const counter = callCounter();
+
+    function countCalls() {
+      document.getElementById("count").innerText = counter();
+    }
+  </script>
+</body>
+</html>

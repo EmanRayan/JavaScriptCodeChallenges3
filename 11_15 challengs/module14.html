@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Module 14 - Object Export</title>
+</head>
+<body>
+  <h1>Module 14 - Object Export</h1>
+  <p id="bookInfo"></p>
+
+  <script type="module">
+    import { book } from './book.js';
+    document.getElementById("bookInfo").innerText = 
+      `${book.title} by ${book.author} - $${book.price}`;
+  </script>
+</body>
+</html>
